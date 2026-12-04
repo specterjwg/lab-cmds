@@ -1,0 +1,19 @@
+===== 04 - DOWNLOAD THE SAMPLE (REMnux, online on vmbr0) =====
+
+rm -f ~/sample.zip ~/expected_sha256.txt
+mkdir -p ~/case && cd ~/case
+
+# Type your Auth-Key yourself (never commit it here). Must be 48 characters.
+KEY="TYPE_YOUR_KEY_HERE"
+echo ${#KEY}
+
+HASH="0efeead96ee176fdd046da220d2a3a794cbe3b6fa19be80d0f951e5901d64057"
+curl -s -X POST -H "Auth-Key: $KEY" -d "query=get_file&sha256_hash=$HASH" https://mb-api.abuse.ch/api/v1/ -o sample.zip
+ls -lh sample.zip
+file sample.zip
+echo "$HASH" > expected_sha256.txt
+
+# Good result: size = tens of MB, type = Zip archive data
+# Bad result (tiny / JSON text data): cat sample.zip   -> shows the API error
+
+# DO NOT UNZIP. Next: sudo poweroff, switch REMnux to vmbr9 (03-sample.txt section D)
