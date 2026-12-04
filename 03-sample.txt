@@ -1,0 +1,37 @@
+===== 03 - GET THE SAMPLE INTO REMNUX (while REMnux is ONLINE on vmbr0) =====
+
+--- A. Put REMnux back online ---
+Option 1 (easiest): Proxmox -> VM 210 -> Snapshots -> REMnux-01-online -> Rollback
+                    (this also restores Bridge = vmbr0)
+Option 2 (if no snapshot): VM 210 OFF -> Hardware -> Network Device -> Bridge: vmbr0
+   then inside REMnux, if you already made the static IP file:
+   sudo mv /etc/netplan/99-lab.yaml ~/99-lab.yaml.off
+   sudo netplan apply
+   ping -c 2 google.com          # must work
+
+--- B. Get a MalwareBazaar Auth-Key (on your PC, not in a VM) ---
+https://auth.abuse.ch  -> log in -> copy your Auth-Key
+On bazaar.abuse.ch search:  signature:ValleyRAT  -> open a sample -> copy its SHA256
+
+--- C. Download inside REMnux (do NOT unzip) ---
+cd ~/case
+KEY="PASTE_AUTH_KEY"
+HASH="PASTE_SHA256"
+curl -s -X POST -H "Auth-Key: $KEY" -d "query=get_file&sha256_hash=$HASH" https://mb-api.abuse.ch/api/v1/ -o sample.zip
+ls -lh sample.zip               # should be KB/MB, not a few bytes
+file sample.zip                 # should say: Zip archive data
+# if it is tiny: cat sample.zip  -> shows the API error message
+echo "$HASH" > expected_sha256.txt
+
+--- D. Go back to isolated ---
+sudo poweroff
+Proxmox -> VM 210 -> Hardware -> Network Device -> Bridge: vmbr9
+(if you used Option 2: sudo mv ~/99-lab.yaml.off /etc/netplan/99-lab.yaml && sudo netplan apply)
+Then continue 02-isolation.txt section B.
+After isolation is confirmed: snapshot REMnux-03-sample-loaded
+
+--- E. Unzip ONLY when isolated ---
+cd ~/case
+7z l -slt -pinfected sample.zip     # look at the structure first
+mkdir -p out && 7z x -pinfected sample.zip -oout/
+sha256sum out/* | tee hashes.txt
