@@ -16,7 +16,7 @@ On bazaar.abuse.ch search:  signature:ValleyRAT  -> open a sample -> copy its SH
 --- C. Download inside REMnux (do NOT unzip) ---
 cd ~/case
 KEY="PASTE_AUTH_KEY"
-HASH="PASTE_SHA256"
+HASH="0efeead96ee176fdd046da220d2a3a794cbe3b6fa19be80d0f951e5901d64057"
 curl -s -X POST -H "Auth-Key: $KEY" -d "query=get_file&sha256_hash=$HASH" https://mb-api.abuse.ch/api/v1/ -o sample.zip
 ls -lh sample.zip               # should be KB/MB, not a few bytes
 file sample.zip                 # should say: Zip archive data
