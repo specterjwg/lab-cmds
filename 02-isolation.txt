@@ -1,0 +1,61 @@
+===== 02 - ISOLATE THE LAB + FAKE INTERNET (Phase 4) =====
+Do this only AFTER FLARE finished + snapshot WIN-01-flare-online taken,
+and REMnux snapshot REMnux-01-online taken.
+
+--- A. Proxmox GUI (both VMs powered OFF) ---
+VM 210 (remnux)      -> Hardware -> Network Device -> Edit -> Bridge: vmbr9 -> OK
+VM 220 (win11-flare) -> Hardware -> Network Device -> Edit -> Bridge: vmbr9 -> OK
+(Only change Bridge. Keep the same MAC.)
+
+--- B. REMnux: static IP 10.10.10.1 ---
+ip -br a                     # note interface name, usually ens18
+sudo nano /etc/netplan/99-lab.yaml
+# paste this (2-space indents, no tabs):
+network:
+  version: 2
+  ethernets:
+    ens18:
+      dhcp4: no
+      addresses: [10.10.10.1/24]
+# save: Ctrl+O, Enter, Ctrl+X
+sudo chmod 600 /etc/netplan/99-lab.yaml
+sudo netplan apply
+ip -br a                     # ens18 must show 10.10.10.1/24
+# If REMnux uses NetworkManager instead: Settings -> Network -> Wired -> IPv4 -> Manual
+#   Address 10.10.10.1  Netmask 255.255.255.0  Gateway (empty)
+
+--- C. REMnux: INetSim config ---
+sudo cp /etc/inetsim/inetsim.conf /etc/inetsim/inetsim.conf.bak
+sudo nano /etc/inetsim/inetsim.conf
+# make sure these lines are set / uncommented:
+service_bind_address   10.10.10.1
+dns_default_ip         10.10.10.1
+# (start_service dns/http/https/smtp/smtps/pop3/ftp/irc/ntp should be enabled)
+
+--- D. REMnux: start fake internet (each in its own terminal) ---
+sudo accept-all-ips start ens18        # catch hard-coded IPs (see: accept-all-ips -h)
+sudo inetsim                           # terminal 1 - leave open
+sudo tail -f /var/log/inetsim/service.log   # terminal 2 - live callbacks
+
+--- E. Windows victim: static IP 10.10.10.20 (PowerShell Admin) ---
+Get-NetAdapter
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.20 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.1
+# allow ping replies (optional, for testing REMnux -> Windows)
+New-NetFirewallRule -DisplayName "ICMPv4 In" -Protocol ICMPv4 -IcmpType 8 -Action Allow
+
+--- F. Isolation tests (SCREENSHOT each, PC clock visible) ---
+# From Windows:
+ipconfig /all
+ping 10.10.10.1                 # must reply
+nslookup google.com             # must answer 10.10.10.1 (INetSim on)
+curl.exe -I http://example.com  # INetSim fake page
+# Stop accept-all-ips on REMnux first (sudo accept-all-ips stop ens18), then:
+ping 8.8.8.8                    # must FAIL
+# From REMnux:
+ip route                        # no default route to a real gateway
+ping -c 2 8.8.8.8               # must FAIL
+
+--- G. Clean snapshots (VMs powered off) ---
+REMnux  -> REMnux-02-isolated-clean
+Windows -> WIN-02-isolated-clean
