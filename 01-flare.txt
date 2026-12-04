@@ -1,0 +1,24 @@
+===== 01 - FLARE-VM SETUP (Windows victim, PowerShell as Admin) =====
+
+--- A. Force-disable Defender (only if FLARE check still says False) ---
+Set-MpPreference -DisableRealtimeMonitoring $true
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v DisableAntiSpyware /t REG_DWORD /d 1 /f
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableRealtimeMonitoring /t REG_DWORD /d 1 /f
+shutdown /r /t 0
+
+--- B. Check Defender is off (both must be False) ---
+Get-MpComputerStatus | select RealTimeProtectionEnabled, IsTamperProtected, AntivirusEnabled
+
+--- C. Run FLARE-VM installer ---
+Set-ExecutionPolicy Unrestricted -Force
+cd ~\Downloads
+Unblock-File -Path .\install.ps1
+.\install.ps1
+
+--- D. Resume a failed install ---
+.\install.ps1 -password YOUR_PASSWORD -noWait -noGui -noChecks
+
+--- E. Check hardware disguise ---
+systeminfo | findstr /i "manufacturer model"
+getmac
+hostname
