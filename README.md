@@ -23,3 +23,16 @@ Good result: tens of MB, `Zip archive data`. Then `sudo poweroff` and switch REM
 - [02-isolation.txt](https://raw.githubusercontent.com/specterjwg/lab-cmds/main/02-isolation.txt) - isolate lab + INetSim
 - [03-sample.txt](https://raw.githubusercontent.com/specterjwg/lab-cmds/main/03-sample.txt) - getting the sample in
 - [04-download.txt](https://raw.githubusercontent.com/specterjwg/lab-cmds/main/04-download.txt) - API download (needs your own Auth-Key)
+
+## One-shot setup scripts (download while ONLINE, run later)
+
+REMnux (on vmbr0, in terminal):
+```bash
+curl -sLo ~/r.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/r.sh && bash ~/r.sh
+```
+
+Windows (on vmbr0, PowerShell Admin) - download now, run after switching to vmbr9:
+```powershell
+iwr https://raw.githubusercontent.com/specterjwg/lab-cmds/main/w.ps1 -OutFile C:\w.ps1
+```
+Later (isolated): `powershell -ep bypass C:\w.ps1`
