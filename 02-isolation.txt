@@ -9,6 +9,12 @@ VM 220 (win11-flare) -> Hardware -> Network Device -> Edit -> Bridge: vmbr9 -> O
 
 --- B. REMnux: static IP 10.10.10.1 ---
 ip -br a                     # note interface name, usually ens18
+# EASIEST (NetworkManager):
+nmcli con show               # note the connection NAME, e.g. "Wired connection 1" or "netplan-ens18"
+sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 10.10.10.1/24 ipv4.gateway "" ipv4.dns ""
+sudo nmcli con up "Wired connection 1"
+ip -br a                     # ens18 must show 10.10.10.1/24
+# ALTERNATIVE (netplan) only if nmcli shows nothing:
 sudo nano /etc/netplan/99-lab.yaml
 # paste this (2-space indents, no tabs):
 network:
