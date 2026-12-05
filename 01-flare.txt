@@ -22,3 +22,9 @@ Unblock-File -Path .\install.ps1
 systeminfo | findstr /i "manufacturer model"
 getmac
 hostname
+
+--- F. Change wallpaper without activation (then sign out / sign in) ---
+reg add "HKCU\Control Panel\Desktop" /v Wallpaper /t REG_SZ /d "C:\Windows\Web\Wallpaper\Windows\img0.jpg" /f
+RUNDLL32.EXE user32.dll,UpdatePerUserSystemParameters
+# If it does not change: sign out and sign in again.
+# Other wallpapers: dir C:\Windows\Web\Wallpaper -Recurse -Include *.jpg
