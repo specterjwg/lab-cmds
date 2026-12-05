@@ -36,3 +36,9 @@ Windows (on vmbr0, PowerShell Admin) - download now, run after switching to vmbr
 iwr https://raw.githubusercontent.com/specterjwg/lab-cmds/main/w.ps1 -OutFile C:\w.ps1
 ```
 Later (isolated): `powershell -ep bypass C:\w.ps1`
+
+## YARA step (download while online, run after switching back to vmbr9)
+```bash
+curl -sLo ~/y.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/y.sh
+```
+Then (isolated): `bash ~/y.sh`
