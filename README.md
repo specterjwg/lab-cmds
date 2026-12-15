@@ -42,3 +42,13 @@ Later (isolated): `powershell -ep bypass C:\w.ps1`
 curl -sLo ~/y.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/y.sh
 ```
 Then (isolated): `bash ~/y.sh`
+
+## Week 3 - Zeek
+1. REMnux online (bridge vmbr0, DHCP). Download + install:
+```bash
+curl -fLo ~/z.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/z.sh && curl -fLo ~/r3.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/r3.sh && bash ~/z.sh
+```
+2. Put the pcap in `~/w3`, open a new terminal, then:
+```bash
+bash ~/r3.sh ~/w3/<file>.pcap | tee ~/w3/summary.txt
+```
