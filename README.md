@@ -52,3 +52,9 @@ curl -fLo ~/z.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/z.sh
 ```bash
 bash ~/r3.sh ~/w3/<file>.pcap | tee ~/w3/summary.txt
 ```
+
+3. Custom detection (download while online):
+```bash
+curl -fLo ~/det.zeek https://raw.githubusercontent.com/specterjwg/lab-cmds/main/det.zeek && curl -fLo ~/d3.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/d3.sh
+bash ~/d3.sh ~/w3/<file>.pcap
+```
