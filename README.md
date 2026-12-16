@@ -43,7 +43,17 @@ curl -sLo ~/y.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/y.sh
 ```
 Then (isolated): `bash ~/y.sh`
 
-## Week 3 - Zeek
+## Week 3 - Zeek (ONE COMMAND)
+
+First download the Lucky Turkey pcap zip into ~/Downloads with Firefox
+(malware-traffic-analysis.net/2026/11/10/index.html). Then run:
+
+```bash
+curl -fLo ~/w3.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/w3.sh && bash ~/w3.sh
+```
+It asks for the zip password once.
+
+### Week 3 - separate steps (only if needed)
 1. REMnux online (bridge vmbr0, DHCP). Download + install:
 ```bash
 curl -fLo ~/z.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/z.sh && curl -fLo ~/r3.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/r3.sh && bash ~/z.sh
