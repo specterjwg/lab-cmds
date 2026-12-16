@@ -68,3 +68,8 @@ bash ~/r3.sh ~/w3/<file>.pcap | tee ~/w3/summary.txt
 curl -fLo ~/det.zeek https://raw.githubusercontent.com/specterjwg/lab-cmds/main/det.zeek && curl -fLo ~/d3.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/d3.sh
 bash ~/d3.sh ~/w3/<file>.pcap
 ```
+
+### Week 3 - extra pivots
+```
+curl -fLo ~/e3.sh https://raw.githubusercontent.com/specterjwg/lab-cmds/main/e3.sh && bash ~/e3.sh 2>&1 | tee ~/w3/extra.txt
+```
